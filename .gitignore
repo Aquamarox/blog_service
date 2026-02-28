@@ -4,12 +4,15 @@ __pycache__/
 *.pyo
 *.pyd
 
-# Virtual environment
+# Virtual environments
 venv/
+.venv/
+backend/.venv/
 .env
 
 # Django
 db.sqlite3
+backend/db.sqlite3
 staticfiles/
 media/
 
@@ -24,5 +27,5 @@ media/
 .DS_Store
 Thumbs.db
 
-# Docker
+# Docker / logs
 *.log

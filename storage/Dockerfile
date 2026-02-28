@@ -1,9 +1,11 @@
-FROM python:3.11
+FROM python:3.11-slim
 
 WORKDIR /app
-COPY ../backend/ /app
 
-RUN pip install --upgrade pip
-RUN pip install -r requirements.txt
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
 
-CMD ["gunicorn", "backend.wsgi:application", "--bind", "0.0.0.0:8000"]
+COPY backend/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY backend/ /app/
