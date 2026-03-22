@@ -31,6 +31,7 @@ class UserSerializer(serializers.ModelSerializer):
 
 
 class PostSerializer(serializers.ModelSerializer):
+    author = serializers.PrimaryKeyRelatedField(read_only=True)
     author_username = serializers.CharField(source='author.username', read_only=True)
 
     class Meta:
@@ -51,8 +52,10 @@ class PostLightSerializer(serializers.ModelSerializer):
 
 
 class CommentSerializer(serializers.ModelSerializer):
+    author = serializers.PrimaryKeyRelatedField(read_only=True)
     author_username = serializers.CharField(source='author.username', read_only=True)
     post_title = serializers.CharField(source='post.title', read_only=True)
+    likes = serializers.IntegerField(read_only=True)
 
     class Meta:
         model = Comment
